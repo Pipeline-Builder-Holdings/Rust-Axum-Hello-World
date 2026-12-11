@@ -6,9 +6,7 @@ use tower_http::cors::{Any, CorsLayer};
 async fn main() {
     let cors = CorsLayer::new().allow_origin(Any);
 
-    let app = Router::new()
-        .route("/", get(root))
-        .layer(cors);
+    let app = Router::new().route("/", get(root)).layer(cors);
 
     let addr = SocketAddr::from(([127, 0, 0, 1], 4000));
     println!("listening on {}", addr);
